@@ -20,6 +20,7 @@ import settings
 
 API = "/jy-application-resourcemanage"
 CDP_PORT = C.CDP_PORT
+HOME_URL = "https://courses.ecnu.edu.cn"
 
 
 # ------------------------------------------------------------------ 浏览器控制
@@ -530,11 +531,20 @@ def resolve_course(url=None, tecl_id=None, login_wait=0, course_name=None, headl
     ensure_browser(headless=headless)
     if url:
         goto(url)
-    if not logged_in():
+    else:
+        # 只报课名/teclId 时没有可打开的链接，但浏览器恢复出来的会话可能整体停在 SSO 页
+        # （地址里 prompt=NONE，不会自己跳回业务页），而 logged_in() 只看标签页 URL，
+        # 于是 check_login 说“有效”、resolve 却报“需要登录”（2026-12-01 实测）。
+        # 这里主动把业务页拉起来再判登录。
+        goto(HOME_URL)
+    # 刚 goto 完页面往往还停在 SSO / oauth2 回调的中间态，单次 logged_in() 会误判“未登录”
+    # （2026-11-25 实测：接口 /v1/app/info 已是 200，页面却在 30 秒后才落到 #/home）。
+    # 这里给 SPA 一点安定时间：已登录时第一轮就返回，不会拖慢正常路径。
+    if not logged_in_wait(40):
         if login_wait and login_wait > 0:
             print("[登录] 请在打开的 Edge 窗口里完成 CAS 登录（最多等 %d 秒）…" % login_wait)
             _node(["waitlogin", str(login_wait)])
-            goto(url)
+            goto(url or HOME_URL)
             if not logged_in():
                 return {"_need_login": True, "sourceUrl": url}
         else:
@@ -545,6 +555,13 @@ def resolve_course(url=None, tecl_id=None, login_wait=0, course_name=None, headl
 
     courses = list_courses()
     if isinstance(courses, dict) and "_raw" in courses:
+        # 探针炸了（页面还在业务域、接口却拿到空响应：页面跳转中途、或会话只剩部分 cookie
+        # 都会这样）：先做一次接口级判定，明确失效就按“需要登录”返回，让调用方走二维码流程；
+        # 只有接口仍通时才当真报错。
+        verdict, adetail = api_logged_in()
+        if verdict is False:
+            print("[登录] 判定依据：%s" % adetail, file=sys.stderr)
+            return {"_need_login": True, "sourceUrl": url}
         raise RuntimeError("取课程列表失败：" + courses["_raw"][:300])
 
     if tecl_id:

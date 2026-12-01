@@ -43,7 +43,7 @@
 |---|---|
 | Windows | 10 或 11（浏览器控制、进程清理走 Windows 路径；其它系统未验证） |
 | Python | 3.9+（只用标准库，无需 pip 安装本项目依赖） |
-| Node.js | 18+（跑浏览器探针；`npm install` 装 `playwright-core`） |
+| Node.js | 20+（跑浏览器探针；`npm install` 装 `playwright-core`，版本由 `package-lock.json` 固定） |
 | Microsoft Edge | 任意近期版本（复用你已装的，不额外下载内核） |
 | ffmpeg | 需在 PATH，或装在常见位置（脚本会自动找） |
 | **外部 ASR** | **不在本仓库**：sherpa-onnx + SenseVoice，见 [docs/ASR.md](docs/ASR.md) |

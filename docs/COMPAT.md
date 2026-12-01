@@ -54,7 +54,7 @@
 
 ## 六、换机器的最小步骤（清单）
 
-1. 装 Python 3.9+、Node 18+、ffmpeg（进 PATH）、Edge；
+1. 装 Python 3.9+、Node 20+、ffmpeg（进 PATH）、Edge；
 2. `npm install`；
 3. 按 [docs/ASR.md](ASR.md) 装外部 ASR，把三个路径写进 `config.json`；
 4. `python pipeline\run.py check` → 全 `OK`；

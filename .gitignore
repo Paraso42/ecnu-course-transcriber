@@ -11,7 +11,8 @@ captures/
 logs/
 _logs/
 .playwright-mcp/
-pipeline/_gen/
+# _gen 里是动态生成的探针脚本与登录态 cookie 快照（cookies_<端口>.json 为明文），任何位置都不入库
+_gen/
 __pycache__/
 *.pyc
 
