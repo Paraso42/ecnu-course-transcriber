@@ -186,15 +186,21 @@ pipeline/
     courseware.py     平台 AI 课件切片抓取（截图 + OCR + 去重 + PDF）
     asr_file.py       切块 → 调外部 ASR → 重组句子（句级时间戳）
     polish.py         raw → light 的浅层修订规则
-    official.py       官方字幕/总结抓取与落盘
+    official_sub.py   官方字幕/总结抓取与落盘
     official_docx.py  官方字幕 + 总结 → docx
+    verify_official_docs.py  抽查 docx 与官方文本是否一致
     common.py         公共路径/工具/外部依赖自检
     settings.py       config.json 读取与环境变量覆盖
+    cookies.js        登录态快照的读写（CDP）
+    close_browser.js  关掉本工具的浏览器
+    qr_login.js       无头截取 CAS 二维码
+    KNOWN_ISSUES.md   一次真实补抓任务踩到的坑与修法
 cdp_probe.js          CDP 探针驱动（node）
 fetch_media.py        并发 HTTP 下载（支持 Range 续传）
 probes/               手工调试用的页面内脚本样例
 AGENTS.md             给 AI 智能体用的操作手册（本仓库也可当"技能说明"读）
 docs/ASR.md           外部语音识别怎么装、怎么换
+docs/COMPAT.md        换机器/换系统的兼容性坑
 ```
 
 ## 关于"智能体"
