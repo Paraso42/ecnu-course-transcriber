@@ -5,6 +5,8 @@ edge-profile/
 # 课程产出：录音、转写、官方字幕、课件截图（体积大且含个人学习内容）
 outputs/
 courseware/
+# 处理过程中的临时备份（可能含真实课名 / teclId，绝不入库）
+_work_backup_*/
 
 # 运行期临时产物
 captures/

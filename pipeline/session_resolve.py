@@ -679,8 +679,11 @@ def check_login(headless=True, deep=True):
     deep=True 时再做一次**接口级**校验（页面离开 SSO 不代表接口有权限）。
     """
     ensure_browser(headless=headless)
-    goto("https://courses.ecnu.edu.cn")
-    ok = logged_in_wait(12)
+    goto(HOME_URL)
+    # 12 秒不够：cookie 只剩一部分时 SPA 要先拿它换新会话再跳到 #/home，实测能超过 12 秒，
+    # 于是「其实还能用」被判成「已失效」并让人白扫一次二维码（2026-12-01 实测）。
+    # 已登录时第一轮就返回，只有真的没登录才会走满这 25 秒。
+    ok = logged_in_wait(25)
     detail = "页面已进入业务页" if ok else "页面仍停在登录页"
     if ok and deep:
         verdict, adetail = api_logged_in()
